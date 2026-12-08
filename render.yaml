@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: clippilot
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: TZ
+        value: Africa/Douala
+      - key: DB_FILE
+        value: /data/clippilot.db
+      - key: MEDIA_DIR
+        value: /data/media
+      - key: BACKUP_DIR
+        value: /data/backups
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FLW_SECRET_HASH
+        generateValue: true
